@@ -1,0 +1,431 @@
+window.FINANCIAL_THEMES = [
+  {
+    name: "Finančný mindset a každodenné rozhodovanie",
+    tagline: "Všímame si, odkiaľ prichádzajú naše finančné návyky.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka na reflexiu",
+        question: "Ako sa o peniazoch hovorilo, nehovorilo alebo robilo u vás doma?",
+        support: "To, ako dnes premýšľaš o peniazoch, nevzniklo náhodou. Často to začína oveľa skôr: v tom, čo si videl/a doma, ako sa o peniazoch hovorilo, alebo naopak ako sa o nich nehovorilo.\n\nVidíš z toho niečo vo svojom živote dnes?",
+        interaction: {
+          type: "multi",
+          prompt: "Čo z toho u vás doma najviac platilo?",
+          options: ["o peniazoch sa hovorilo otvorene", "peniaze sa riešili potichu", "veľa sa šetrilo", "veľa sa míňalo", "neviem to úplne pomenovať"],
+        },
+        reveal: "Každé z týchto prostredí v nás niečo zanechá. Cieľ nie je hneď meniť správanie, ale všimnúť si, z čoho vlastne vychádza.",
+      },
+      {
+        day: 3,
+        label: "Otázka",
+        question: "Spomenieš si na moment z tohto týždňa, keď si sa rozhodoval/a o peniazoch?",
+        support: "To, čo si zažil/a v minulosti, sa dnes často neprejavuje ako spomienka. Skôr ako krátky impulz: pohodlie, neistota, odmena alebo tlak.",
+        interaction: {
+          type: "multi",
+          prompt: "Aké pocity to sprevádzali?",
+          options: ["pohodlie", "tlak", "odmena", "neistota", "vina", "radosť", "neviem"],
+        },
+        reveal: "Veľa rozhodnutí o peniazoch nevzniká v tabuľke, ale v krátkom pocite pred akciou. Keď ho zachytíš, máš viac priestoru rozhodnúť sa vedome.",
+      },
+      {
+        day: 4,
+        label: "Mikrokrok",
+        question: "Aký chceš byť človek, keď ide o peniaze?",
+        support: "Väčšinu finančných rozhodnutí robíme bez veľkého premýšľania. Nie podľa pravidiel, ale podľa toho, čo nám je prirodzené. A to sa časom mení na identitu.",
+        interaction: {
+          type: "choice",
+          prompt: "Ktoré slovo je ti dnes najbližšie?",
+          options: ["pokojnejší/ia", "odvážnejší/ia", "prehľadnejší/ia", "zodpovednejší/ia", "slobodnejší/ia"],
+        },
+        reveal: "Nemusíš to mať dokonale. Stačí si pomenovať smer, v ktorom chceš robiť ďalšie malé rozhodnutia.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 1: Finančný mindset a každodenné rozhodovanie",
+        support: "Tento týždeň nebol o tom, aby si hneď menil/a svoje správanie. Skôr sme sa pozerali na krátky moment pred rozhodnutím, keď si niečo kúpiš, odložíš, ospravedlníš alebo povieš „riešiť budem neskôr“.\n\nSkús si zobrať jednu vec: všimni si vetu, ktorú si pri peniazoch hovoríš najčastejšie. Napríklad „veď to nie je veľa“, „zaslúžim si to“ alebo „radšej počkám“.",
+        reveal: "Nemusíš tú vetu hneď meniť. Stačí ju zachytiť.",
+      },
+    ],
+  },
+  {
+    name: "Prehľad o peniazoch: rozpočet a cashflow",
+    tagline: "Získavame rýchly obraz o tom, kam peniaze tečú.",
+    reflections: [
+      {
+        day: 2,
+        label: "Mikro-úloha",
+        question: "Pozri si posledných 5 platieb na účte.",
+        support: "Malé výdavky si často nevšimneme nie preto, že sú zlé, ale preto, že sú bežné. A práve preto sa tak ľahko opakujú.\n\nKtoré z posledných platieb by si si bez pozretia pravdepodobne ani nepamätal/a?",
+        interaction: {
+          type: "multi",
+          prompt: "Čo sa medzi nimi objavilo?",
+          options: ["jedlo/káva", "doprava", "predplatné", "nákup pre radosť", "nečakaný výdavok", "nič prekvapivé"],
+        },
+        reveal: "Nejde o výčitky. Ide o to, aby výdavky neboli neviditeľné len preto, že sú malé.",
+      },
+      {
+        day: 3,
+        label: "Mikro-úloha",
+        question: "Ktoré 2 kategórie by si oddelil/a ako prvé?",
+        support: "Veľa ľudí nemá problém s disciplínou. Majú problém s tým, že všetky peniaze vyzerajú voľné, kým nepríde koniec mesiaca.\n\nSkús si predstaviť jednoduché obálky.",
+        interaction: {
+          type: "multi",
+          prompt: "Vyber dve alebo viac kategórií.",
+          options: ["bývanie", "rezerva", "jedlo", "voľný čas", "deti/rodina", "investovanie", "splátky"],
+        },
+        reveal: "Oddelenie peňazí často funguje lepšie než silná vôľa, lebo znižuje počet rozhodnutí počas mesiaca.",
+      },
+      {
+        day: 4,
+        label: "Mikro-úloha",
+        question: "Čo by ti pomohlo nastaviť automaticky?",
+        support: "Niektoré rozhodnutia sú únavné práve preto, že ich robíme stále dokola. Čím viac vecí musíš kontrolovať vedome, tým rýchlejšie sa unavíš.",
+        interaction: {
+          type: "choice",
+          prompt: "Čo by si automatizoval/a ako prvé?",
+          options: ["presun do rezervy", "platby účtov", "investovanie malej sumy", "kontrolu rozpočtu", "nič zatiaľ"],
+        },
+        reveal: "Dobrý systém nemusí byť veľký. Niekedy stačí jedna automatika, ktorá ti každý mesiac ušetrí rozhodovanie.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 2: Rozpočet a cashflow",
+        support: "Tento týždeň sme sa pozerali na to, prečo má veľa ľudí pocit, že peniaze „miznú“. Väčšinou nejde o jednu veľkú chybu, ale o veľa malých, bežných a nenápadných výdavkov.\n\nRozpočet často ukazuje, ako by to malo vyzerať. Cashflow ukazuje, čo sa naozaj deje.",
+        reveal: "Skús si odniesť 2 až 3 typy výdavkov, ktoré ti v mesiaci najviac menia výsledok. Nie preto, aby si si ich zakázal/a, ale aby ťa neprekvapili.",
+      },
+    ],
+  },
+  {
+    name: "Finančná rezerva a zvládanie neistoty",
+    tagline: "Rezerva ako priestor na pokojnejšiu reakciu.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka",
+        question: "Keby ti dnes na mesiac vypadol príjem, čo by ti spôsobilo najväčší stres?",
+        support: "Keď sa nič nedeje, rezerva pôsobí ako niečo, čo môže počkať. A práve preto ju veľa ľudí začne riešiť až vo chvíli, keď už problém prišiel.",
+        interaction: {
+          type: "choice",
+          prompt: "Najväčší stres by bol:",
+          options: ["nájom/hypotéka", "jedlo a bežné účty", "splátky", "deti/rodina", "nečakané zdravotné výdavky", "neviem"],
+        },
+        reveal: "Táto odpoveď ti ukazuje, kde rezerva nemá byť abstraktná. Má chrániť konkrétny tlak.",
+      },
+      {
+        day: 3,
+        label: "Otázka",
+        question: "Máš dnes peniaze, ktoré v hlave naozaj vnímaš ako „nedotýkať sa“?",
+        support: "Veľa ľudí si neminie rezervu naraz. Skôr sa postupne rozpustí medzi bežnými peniazmi, lebo mozog ľahko vníma všetky peniaze na jednom mieste ako dostupné.",
+        interaction: {
+          type: "scale",
+          prompt: "Ako silno máš oddelenú rezervu?",
+          minLabel: "vôbec",
+          maxLabel: "veľmi jasne",
+        },
+        reveal: "Rezerva potrebuje hranicu. Niekedy ju vytvorí samostatný účet, inokedy jasné pravidlo, kedy sa jej môžeš dotknúť.",
+      },
+      {
+        day: 4,
+        label: "Otázka",
+        question: "Aká suma by ti dnes dala pocit, že pri nečakanom probléme nemusíš okamžite panikáriť?",
+        support: "Rezerva často nezačne fungovať vo chvíli, keď je veľká. Začne fungovať vo chvíli, keď cítiš, že ti dá aspoň trochu priestoru.",
+        interaction: {
+          type: "choice",
+          prompt: "Najbližšie je:",
+          options: ["100 €", "300 €", "500 €", "1 mesačný výdavok", "3 mesačné výdavky", "neviem"],
+        },
+        reveal: "Nejde o ideálne číslo. Ide o prvý bod, pri ktorom by si získal/a čas a menej paniky.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 3: Finančná rezerva a neistota",
+        support: "Tento týždeň bol o rezerve, ale nie len ako o čísle na účte. Skôr sme sa pozerali na to, ako každý z nás reaguje na neistotu.\n\nRezerva nie je pesimizmus. Je to spôsob, ako si kúpiť trochu času a menej paniky, keď veci nejdú podľa plánu.",
+        reveal: "Otázka na koniec: keby sa budúci mesiac niečo pokazilo, mal/a by som aspoň trochu priestoru reagovať?",
+      },
+    ],
+  },
+  {
+    name: "Úvery a dlhodobé záväzky",
+    tagline: "Pozeráme sa na záväzky cez celkový dopad.",
+    reflections: [
+      {
+        day: 2,
+        label: "Úloha",
+        question: "Čo ti reklama ukazuje ako prvé?",
+        support: "Pozri si modelovú ponuku:\n\nMobil na splátky\n24 mesiacov\nMesačne 29 €\nBez navýšenia\nPoplatok za spracovanie: 39 €\nPovinné poistenie: 4,90 € mesačne\n\nKtorá informácia je podľa teba najdôležitejšia na rozhodnutie?",
+        interaction: {
+          type: "choice",
+          prompt: "Vyber jednu možnosť.",
+          options: ["mesačná splátka", "celková suma", "poplatok za spracovanie", "povinné poistenie", "všetky povinné náklady spolu"],
+        },
+        reveal: "Nie je to len mesačná splátka. Dôležité je pozrieť sa na celkovú sumu a všetky povinné náklady okolo. Najväčším písmom býva často napísané to, čo má pôsobiť najľahšie.",
+      },
+      {
+        day: 3,
+        label: "Úloha",
+        question: "Prepočítaj si mesačný pocit na celkový dopad.",
+        support: "Mesačná splátka znie často zvládnuteľne, lebo je malá a konkrétna. Ale záväzok nežije jeden mesiac.\n\nSkús si prepočítať: mesačná suma × počet mesiacov. Napríklad 35 € × 24 mesiacov = 840 €.",
+        interaction: {
+          type: "choice",
+          prompt: "Pôsobí tá suma inak, keď ju vidíš celú?",
+          options: ["áno, je to citeľne iné", "trochu", "nie, čakal/a som to", "neviem"],
+        },
+        reveal: "Mesačná suma ukazuje, či to zvládneš dnes. Celková suma ukazuje, čo za to reálne zaplatíš v čase.",
+      },
+      {
+        day: 4,
+        label: "Test priestoru",
+        question: "Predstav si novú splátku 80 € mesačne. Čo si potrebuješ overiť?",
+        support: "Záväzok nemusí byť zlý. Problém vzniká vtedy, keď zoberie príliš veľa priestoru a človek nemá kam uhnúť, keď sa niečo zmení.",
+        interaction: {
+          type: "multi",
+          prompt: "Zaškrtni otázky, ktoré by si si položil/a.",
+          options: ["ostane mi rezerva na nečakané veci?", "zvládnem to aj pri horšom mesiaci?", "naozaj to potrebujem?", "nepozerám len na mesačnú dostupnosť?"],
+        },
+        reveal: "Ak je odpoveď na prvé dve otázky „nie“, problém nemusí byť v produkte. Problém je v tom, že záväzok je nastavený príliš natesno.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 4: Úvery a dlhodobé záväzky",
+        support: "Tento týždeň sme neriešili, či sú úvery dobré alebo zlé. Skôr sme sa pozerali na to, že každý záväzok berie časť budúceho príjmu ešte skôr, než ten príjem vôbec príde.\n\nPri úveroch, leasingu, kreditke či splátkach sa oplatí pozerať za najmenšie číslo v reklame.",
+        reveal: "Dobrý záväzok nie je ten, ktorý vyzerá ľahko. Je ten, ktorý unesiem aj vtedy, keď život nepôjde ideálne.",
+      },
+    ],
+  },
+  {
+    name: "Bývanie ako finančné rozhodnutie",
+    tagline: "Bývanie ako rámec pre ďalšie rozhodnutia.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka na reflexiu",
+        question: "Je tvoje bývanie skôr rozhodnutie alebo zvyk?",
+        support: "Na bývanie sa dnes pozri z odstupu. Nie ako na životnú métu, ale ako na finančné rozhodnutie, ktoré niečo dáva a niečo berie.",
+        interaction: {
+          type: "choice",
+          prompt: "Dnes ho vnímam skôr ako:",
+          options: ["vedomé rozhodnutie", "zvyk", "kompromis", "tlak okolia", "neviem"],
+        },
+        reveal: "Dobré bývanie nie je len také, ktoré si vieš dovoliť kúpiť alebo platiť. Je také, ktoré ťa nezoberie o všetok priestor.",
+      },
+      {
+        day: 3,
+        label: "Otázka",
+        question: "Čo by si pri bývaní uprednostnil/a viac?",
+        support: "Istota môže znamenať stabilné miesto, menej zmien a pocit zakotvenia. Flexibilita môže znamenať ľahšiu zmenu práce, mesta, veľkosti bývania alebo životného plánu.",
+        interaction: {
+          type: "scale",
+          prompt: "Kde si dnes na osi?",
+          minLabel: "viac istoty",
+          maxLabel: "viac flexibility",
+          followUp: {
+            prompt: "V akej situácii by sa tvoja odpoveď mohla zmeniť?",
+            options: ["keby som mal/a deti", "keby som zmenil/a prácu", "keby som mal/a vyšší príjem", "keby som mal/a nižší príjem", "keby som žil/a s partnerom/partnerkou", "keby som chcel/a odísť do iného mesta", "neviem"],
+          },
+        },
+        reveal: "Pri bývaní často nejde o to, či je istota lepšia než flexibilita. Oboje má svoju cenu. Dôležité je vedieť, čo v tejto fáze života potrebuješ viac.",
+      },
+      {
+        day: 4,
+        label: "Otázka",
+        question: "Predstav si, že bývanie zhltne veľkú časť tvojho mesačného príjmu. Čo by ti najviac chýbalo?",
+        support: "Pri bývaní sa ľahko pozerá len na to, či splátka alebo nájom vychádza. Dôležité je aj to, čo zostane potom.",
+        interaction: {
+          type: "multi",
+          prompt: "Vyber, čo by ti chýbalo najviac.",
+          options: ["rezerva", "cestovanie", "voľný čas", "pokoj v hlave", "možnosť zmeniť prácu", "peniaze na deti/rodinu", "investovanie", "bežné radosti", "nič, ak by som mal/a vlastné bývanie"],
+        },
+        reveal: "Dobré bývanie by nemalo zobrať všetok priestor na chybu, zmenu alebo obyčajný život.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 5: Bývanie ako finančné rozhodnutie",
+        support: "Tento týždeň sme sa pozerali na bývanie nie ako na životnú métu, ale ako na jedno z najväčších finančných rozhodnutí.\n\nBývanie nie je len strecha nad hlavou. Je to aj istota, lokalita, dochádzanie, pocit domova, ale aj záväzok, náklady, údržba a menšia flexibilita.",
+        reveal: "Lepšia otázka než „čo je správne“ je: podporuje moje bývanie život, ktorý reálne žijem, alebo ma finančne blokuje?",
+      },
+    ],
+  },
+  {
+    name: "Investovanie: pripravenosť vs. očakávania",
+    tagline: "Skúmame pripravenosť investovať, nie len túžbu po výnose.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka",
+        question: "Predstav si, že máš peniaze navyše. Na čo by si ich najpravdepodobnejšie použil/a?",
+        support: "Chcieť investovať a byť pripravený investovať nie je to isté. Začni tým, na čo by tieto peniaze vlastne boli.",
+        interaction: {
+          type: "choice",
+          prompt: "Najbližšie je:",
+          options: ["rezerva na nečakané výdavky", "bývanie alebo veľký výdavok do 3 rokov", "deti/rodina/dlhodobý cieľ", "dôchodok alebo budúcnosť o 15+ rokov", "len nechcem, aby peniaze ležali na účte"],
+        },
+        reveal: "Ak peniaze môžeš potrebovať čoskoro, dôležitejšia je dostupnosť a istota než vysoký výnos. Pri dlhšom horizonte dáva investovanie väčší zmysel, lebo peniaze majú viac času zvládnuť výkyvy.",
+      },
+      {
+        day: 3,
+        label: "Otázka",
+        question: "Predstav si, že investícia klesne o 20 %. Čo by si pravdepodobne spravil/a?",
+        support: "Riziko neznamená len číslo v tabuľke. Riziko je aj to, ako zareaguješ, keď sa čísla začnú hýbať opačným smerom.",
+        interaction: {
+          type: "choice",
+          prompt: "Vyber reakciu, ktorá je ti najbližšia.",
+          options: ["predal/a by som, nech neprídem o viac", "bol/a by som nervózny/a, ale počkal/a by som", "nechal/a by som to tak, mám dlhý horizont", "možno by som investoval/a ešte viac", "neviem"],
+        },
+        reveal: "Táto odpoveď je rovnako dôležitá ako očakávaný výnos. Investícia má zmysel len vtedy, keď ju psychicky unesieš aj počas horších období.",
+      },
+      {
+        day: 4,
+        label: "Pripravenosť",
+        question: "Ktorá jedna vec by ti najviac pomohla, aby si sa cítil/a pripravený/á investovať?",
+        support: "Investovanie nemusí začať tým, že pošleš peniaze do fondu. Niekedy začína tým, že si priznáš, čo ešte potrebuješ vedieť alebo upratať.",
+        interaction: {
+          type: "multi",
+          prompt: "Vyber jednu alebo viac možností.",
+          options: ["mať väčšiu rezervu", "lepšie rozumieť investičným nástrojom", "vedieť si nastaviť cieľ a horizont", "znížiť dlhy alebo záväzky", "poradiť sa s niekým dôveryhodným", "začať veľmi malou sumou a učiť sa postupne"],
+        },
+        reveal: "Ak máš dlhší horizont, základnú rezervu a rozumieš kolísaniu, máš dobrý základ rozmýšľať o ďalšom kroku. Ak nie, prvý krok môže byť väčší prehľad a stabilita.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 6: Investovanie",
+        support: "Tento týždeň sme sa nepozerali na to, do čoho investovať. Skôr na to, kedy má investovanie vôbec zmysel.\n\nInvestovanie nie je náhrada za rezervu, prehľad a zvládnuté záväzky. Je to nadstavba.",
+        reveal: "Jednoduchá otázka na koniec: investoval/a by som teraz preto, že mám plán, alebo preto, že mám pocit, že už musím?",
+      },
+    ],
+  },
+  {
+    name: "Poistenie a ochrana príjmu",
+    tagline: "Poistenie cez dopad na príjem a blízkych.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka na reflexiu",
+        question: "Čo by sa stalo, keby si 3 mesiace nemal/a príjem?",
+        support: "Stačí prvý dopad. Neplánuj celý scenár, len si všimni, čo by začalo tlačiť ako prvé.",
+        interaction: {
+          type: "multi",
+          prompt: "Čo by bolo najcitlivejšie?",
+          options: ["bývanie", "bežné účty", "splátky", "rodina", "zdravie", "rezerva by to pokryla", "neviem"],
+        },
+        reveal: "Menšie problémy má riešiť rezerva. Veľké problémy, ktoré by mohli finančne položiť domácnosť, sú dôvod pozrieť sa na ochranu príjmu.",
+      },
+      {
+        day: 3,
+        label: "Kontrola reality",
+        question: "Kto je na tebe finančne závislý?",
+        support: "Skús si to pomenovať konkrétne. Niekedy je odpoveď jasná, inokedy ide o čiastočnú alebo budúcu zodpovednosť.",
+        interaction: {
+          type: "multi",
+          prompt: "Vyber, čo platí.",
+          options: ["partner/partnerka", "deti", "rodičia", "nikto priamo", "čiastočne domácnosť", "neviem"],
+        },
+        reveal: "Poistenie nie je zoznam produktov. Je to otázka, ktoré riziká by boli pre teba alebo domácnosť príliš veľké niesť osamote.",
+      },
+      {
+        day: 4,
+        label: "Mikrokrok",
+        question: "Vieš, čo máš aktuálne poistené?",
+        support: "Stačí približný obraz. Dôležité je vedieť, čo kryje, v akej sume, kedy neplatí a či rieši riziko, ktorého sa bojíš.",
+        interaction: {
+          type: "scale",
+          prompt: "Ako jasný máš prehľad o svojom poistení?",
+          minLabel: "neviem",
+          maxLabel: "mám jasno",
+        },
+        reveal: "Mať poistku ešte neznamená rozumieť poistke. A rozumieť poistke ešte neznamená, že rieši to najdôležitejšie riziko.",
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 7: Poistenie a ochrana príjmu",
+        support: "Tento týždeň sme riešili poistenie nie ako zoznam produktov, ale ako otázku: ktoré riziká by boli pre mňa alebo moju domácnosť príliš veľké na to, aby som ich niesol/niesla sám/sama?\n\nPoistenie sa neukáže vtedy, keď ho podpisujeme. Ukáže sa až vtedy, keď sa niečo stane.",
+        reveal: "Pri poistke nestačí pozerať iba na cenu. Treba vedieť, čo kryje, v akej sume, kedy neplatí a či naozaj rieši riziko, ktorého sa bojím.",
+      },
+    ],
+  },
+  {
+    name: "Dôchodok a dlhodobý finančný plán",
+    tagline: "Dlhodobé zabezpečenie ako skladačka rozhodnutí.",
+    reflections: [
+      {
+        day: 2,
+        label: "Otázka na reflexiu",
+        question: "Vieš, koľko by si dnes dostal/a na dôchodku?",
+        support: "Ak nie, je to bežné. Dôležité je začať sa pozerať na dôchodok ako na kombináciu systému, času a vlastných rozhodnutí.",
+        interaction: {
+          type: "choice",
+          prompt: "Ako blízko máš k odpovedi?",
+          options: ["viem približne", "tuším len orientačne", "netuším", "nechcem to zatiaľ riešiť"],
+        },
+        reveal: "Dôchodok nie je jedna vec. Je to viac dielikov, ktoré spolu časom vytvárajú výsledok.",
+      },
+      {
+        day: 3,
+        label: "Kontrola reality",
+        question: "Predstav si svoj život o 20 rokov. Čo sa zmení?",
+        support: "Skús byť konkrétny/a. Iné otázky rieši človek na začiatku kariéry, iné v strede života a iné tesne pred dôchodkom.",
+        interaction: {
+          type: "multi",
+          prompt: "Čo môže byť iné?",
+          options: ["príjem", "bývanie", "rodina", "zdravie", "práca", "výdavky", "priority"],
+        },
+        reveal: "Najväčší rozdiel často neurobí jedno veľké rozhodnutie, ale to, čo robíme roky.",
+      },
+      {
+        day: 4,
+        label: "Bez výzvy",
+        question: "Dnes bez novej výzvy.",
+        support: "Daj si pauzu. V piatok príde krátke zhrnutie celého týždňa o dôchodku a dlhodobom finančnom pláne.",
+        isPause: true,
+      },
+      {
+        day: 5,
+        label: "Piatkový overview",
+        question: "Týždeň 8: Dôchodok a dlhodobý finančný plán",
+        support: "Tento týždeň sme sa pozerali na dôchodok reálne, nie ako na strašenie ani ako na jeden produkt, ktorý všetko vyrieši.\n\nSpomínali sme prvý pilier ako základ, druhý pilier ako systém, kde veľkú úlohu hrá čas, tretí pilier ako doplnok, ale aj vlastné investície, bývanie a záväzky.",
+        reveal: "Otázka na koniec: keby som sa na svoj dôchodok pozrel/a ako na skladačku, ktoré dieliky tam dnes reálne mám?",
+      },
+    ],
+  },
+];
+
+window.WEEKLY_OVERVIEWS = [
+  {
+    title: "Finančný mindset a rozhodovanie v bežnom živote",
+    text: "Tento týždeň sa pozeráme na malé finančné rozhodnutia, ktoré často robíme rýchlo a podľa pocitu.\n\nNejde o to, či je niekto „dobrý“ alebo „zlý“ s peniazmi. Skôr ide o to všimnúť si, čo nás pri rozhodovaní ovplyvňuje: zvyk, stres, únava, porovnávanie, túžba dopriať si alebo potreba mať veci pod kontrolou.\n\nCieľom nie je hneď všetko meniť. Najprv stačí začať vidieť vlastné vzorce.",
+  },
+  {
+    title: "Prehľad o peniazoch: rozpočet a cashflow",
+    text: "Tento týždeň nie je o dokonalej tabuľke ani o kontrole každého centu.\n\nPozeráme sa na rozdiel medzi tým, čo si myslíme, že sa s peniazmi deje, a tým, čo sa deje naozaj. Rozpočet je plán. Cashflow je realita - ako peniaze prichádzajú a odchádzajú počas mesiaca.\n\nKeď človek realitu nevidí, zmeny robí naslepo. Prehľad má pomôcť, nie vyčerpať.",
+  },
+  {
+    title: "Finančná rezerva a zvládanie neistoty",
+    text: "Tento týždeň sa pozeráme na rezervu nie ako na „peniaze navyše“, ale ako na ochranu pred tlakom.\n\nRezerva dáva človeku čas na reakciu, keď sa niečo pokazí. Pokazené auto, výpadok príjmu, vyšší účet alebo rodinná situácia nemusia hneď znamenať paniku, dlh alebo zlé rozhodnutie.\n\nNejde len o výšku rezervy. Ide aj o to, čo sa stane, keď žiadna rezerva nie je.",
+  },
+  {
+    title: "Úvery a dlhodobé záväzky",
+    text: "Tento týždeň sa pozeráme na úvery ako na rozhodnutia, ktoré ovplyvňujú viac než len aktuálny nákup.\n\nÚver môže pomôcť vyriešiť bývanie, auto alebo inú dôležitú vec. Zároveň však berie časť budúceho príjmu ešte predtým, než príde na účet.\n\nDôležitá otázka preto nie je len: „Môžem si to dovoliť dnes?“\nAle aj: „Čo mi tento záväzok dovolí alebo nedovolí neskôr?“",
+  },
+  {
+    title: "Bývanie ako finančné rozhodnutie",
+    text: "Tento týždeň sa pozeráme na bývanie nie ako na dôkaz dospelosti, úspechu alebo správneho života.\n\nVlastné bývanie, nájom, väčší byt alebo dom, každá možnosť má cenu. Nie len mesačnú splátku alebo nájom, ale aj dopad na rezervu, voľnosť meniť plány, cestovanie, rodinu, prácu a bežné radosti.\n\nDobré bývanie by nemalo zjesť celý život.",
+  },
+  {
+    title: "Investovanie: pripravenosť vs. očakávania",
+    text: "Tento týždeň sa pozeráme na investovanie bez skratiek a veľkých sľubov.\n\nInvestovanie nie je len otázka výnosu. Je to aj otázka času, rizika, trpezlivosti a toho, či človek zvládne obdobia, keď hodnota klesá.\n\nDôležité nie je iba „koľko môžem zarobiť“, ale aj „čo spravím, keď to nepôjde podľa predstáv“.",
+  },
+  {
+    title: "Poistenie a ochrana príjmu",
+    text: "Tento týždeň sa pozeráme na poistenie nie ako na papier v šanóne, ale ako na ochranu pred situáciami, ktoré by rozbili rozpočet.\n\nNie všetko sa dá poistiť a nie každé poistenie dáva zmysel. Kľúčové je rozlíšiť, čo by bolo nepríjemné, a čo by bolo finančne vážne.\n\nPoistenie nemá nahradiť rozum ani rezervu. Má pomôcť tam, kde by jeden problém spustil viac ďalších.",
+  },
+  {
+    title: "Dôchodok a dlhodobý finančný plán",
+    text: "Tento týždeň sa pozeráme na dôchodok nie ako na vzdialený dátum, ale ako na dlhodobý finančný plán.\n\nV rôznom veku znamená dôchodok niečo iné. Niekto má pred sebou desaťročia, niekto už rieši konkrétnejšie rozhodnutia. Vždy však platí, že budúci príjem nebude závisieť len od jednej veci.\n\nCieľom nie je vystrašiť sa. Skôr pochopiť, z čoho sa môže skladať pokojnejšia budúcnosť.",
+  },
+];

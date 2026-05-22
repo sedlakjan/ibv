@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dnešný krok - Finančný wellbeing</title>
+    <meta
+      name="description"
+      content="Statický prototyp mini web appky pre finančné ciele s dennými zamysleniami, archívom a progresom."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="app.css">
+  </head>
+  <body>
+    <div class="app-root">
+      <header class="top-bar">
+        <div class="top-bar-inner">
+          <div class="brand-group">
+            <img class="brand-logo" src="assets/ibv-logo.png" alt="Inštitút bankového vzdelávania NBS">
+            <div class="brand-copy">
+              <h1>Finančný wellbeing</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-shell">
+        <section class="today-stack">
+          <div class="question-block">
+            <p class="kicker" id="todayLabel">Otázka na reflexiu</p>
+            <p class="today-date" id="todayDateLabel"></p>
+            <h2 id="todayQuestion">Načítavam dnešné zamyslenie...</h2>
+            <p class="support-copy" id="todaySupport"></p>
+            <div class="response-area" id="responseArea"></div>
+            <p class="intro-note" id="introNote" hidden></p>
+            <p class="theme-pill" id="currentThemeBadge"></p>
+          </div>
+
+          <div class="action-block">
+            <button class="complete-button" id="completeTodayButton" type="button">
+              Hotovo
+            </button>
+
+            <div class="progress-block" id="progressBlock">
+              <div class="progress-header">
+                <span>Pokrok</span>
+                <strong id="progressText">0 z 0 krokov tento týždeň</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill" id="progressFill"></span>
+              </div>
+            </div>
+
+            <p class="next-step" id="nextStepHint"></p>
+
+            <div class="return-hint-wrap" id="returnHintWrap" hidden>
+              <div class="return-actions">
+                <button class="return-hint" type="button" data-action="share-page">
+                  <span class="material-symbols-outlined" aria-hidden="true">ios_share</span>
+                  <span>Ulož si túto stránku pre rýchly návrat</span>
+                </button>
+                <button class="return-hint" type="button" data-action="download-reminders">
+                  <span class="material-symbols-outlined" aria-hidden="true">event_upcoming</span>
+                  <span>Nastav si reminder</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Hlavná navigácia">
+        <div class="bottom-nav-inner">
+          <button class="nav-item" type="button" data-nav-home>
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">today</span>
+            <span>Dnes</span>
+          </button>
+          <button class="nav-item" type="button" data-open-sheet="archive">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">inventory_2</span>
+            <span>Archív</span>
+          </button>
+          <button class="nav-item" type="button" data-open-sheet="schedule">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">menu_book</span>
+            <span>Prehľad</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+    <aside class="sheet-panel" id="archiveSheet" aria-hidden="true" aria-labelledby="archiveSheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <p class="sheet-kicker">Archív</p>
+          <h3 id="archiveSheetTitle">Jednotlivé dni a spätné doplnenie</h3>
+        </div>
+        <div class="sheet-header-right">
+          <span class="sheet-badge" id="archiveSummary"></span>
+          <button class="icon-button" type="button" data-close-sheet aria-label="Zavrieť archív">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-content">
+        <div class="archive-list" id="archiveList"></div>
+      </div>
+    </aside>
+
+    <aside class="sheet-panel" id="scheduleSheet" aria-hidden="true" aria-labelledby="scheduleSheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <p class="sheet-kicker">Prehľad</p>
+          <h3 id="scheduleSheetTitle">Prehľad aktuálneho týždňa</h3>
+        </div>
+        <button class="icon-button" type="button" data-close-sheet aria-label="Zavrieť prehľad">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="sheet-content">
+        <div class="schedule-list" id="scheduleList"></div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="content-v2.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nastavenia - Finančný wellbeing</title>
+    <meta name="description" content="Lokálne nastavenia štartu 8-týždňového cyklu.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="login.css">
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <section class="admin-panel" id="loginPanel">
+        <img class="admin-logo" src="../assets/ibv-logo.png" alt="Inštitút bankového vzdelávania NBS">
+        <p class="kicker">Administrácia</p>
+        <h1>Nastavenie cyklu</h1>
+        <p class="admin-copy">
+          Zadaj heslo a nastav pondelok, od ktorého sa má počítať 8-týždňový program.
+        </p>
+
+        <form class="admin-form" id="loginForm">
+          <label class="admin-field">
+            <span>Heslo</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="complete-button" type="submit">Otvoriť nastavenia</button>
+          <p class="admin-error" id="loginError" hidden>Nesprávne heslo.</p>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="settingsPanel" hidden>
+        <img class="admin-logo" src="../assets/ibv-logo.png" alt="Inštitút bankového vzdelávania NBS">
+        <p class="kicker">Nastavenia</p>
+        <h1>Dátum začiatku</h1>
+        <p class="admin-copy">
+          Vyber pondelok prvého týždňa. Intro sa zobrazí v tento pondelok, výzvy pôjdu utorok až piatok.
+        </p>
+
+        <form class="admin-form" id="settingsForm">
+          <label class="admin-field">
+            <span>Pondelok začiatku cyklu</span>
+            <input id="startDateInput" type="date" required>
+          </label>
+
+          <div class="admin-summary" id="schedulePreview"></div>
+
+          <div class="admin-actions">
+            <button class="complete-button" type="submit">Uložiť dátum</button>
+          </div>
+
+          <p class="admin-note">
+            Toto je statická verzia bez databázy. Nastavenie sa uloží do prehliadača na tejto doméne.
+          </p>
+          <p class="admin-error" id="settingsError" hidden>Vyber pondelok.</p>
+          <p class="admin-success" id="settingsSuccess" hidden>Uložené. Hlavná appka použije nový dátum.</p>
+        </form>
+
+        <a class="admin-link" id="backToAppLink" href="../index.html">Späť do appky</a>
+      </section>
+    </main>
+
+    <script src="login.js"></script>
+  </body>
+</html>

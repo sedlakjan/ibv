@@ -1,0 +1,112 @@
+.admin-page {
+  min-height: 100dvh;
+}
+
+.admin-page [hidden] {
+  display: none !important;
+}
+
+.admin-shell {
+  width: min(100%, 34rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2rem 1.2rem;
+  display: grid;
+  place-items: center;
+}
+
+.admin-panel {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.8rem;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--ambient-shadow);
+  text-align: left;
+}
+
+.admin-logo {
+  width: 7rem;
+  height: auto;
+}
+
+.admin-panel h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.85rem;
+  line-height: 1.1;
+}
+
+.admin-copy,
+.admin-note,
+.admin-error,
+.admin-success,
+.admin-summary,
+.admin-link {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-field {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.admin-field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(71, 94, 138, 0.22);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--on-surface);
+  font: inherit;
+}
+
+.admin-summary {
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 106, 104, 0.08);
+  border: 1px solid rgba(0, 106, 104, 0.16);
+}
+
+.admin-actions {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.admin-actions .complete-button,
+.admin-actions .secondary-button {
+  width: 100%;
+}
+
+.admin-note {
+  font-size: 0.78rem;
+}
+
+.admin-error {
+  color: #a22b2b;
+  font-weight: 700;
+}
+
+.admin-success {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.admin-link {
+  color: var(--secondary);
+  font-weight: 700;
+  text-decoration: none;
+}
