@@ -10,6 +10,7 @@ const PROGRAM_CONFIG = {
   timeZone: "Europe/Bratislava",
   startDate: "2026-05-18",
   weekdays: [2, 3, 4, 5],
+  settingsVersion: "2026-05-18-default-v1",
 };
 
 applyStoredContent();
@@ -600,6 +601,7 @@ function loadSettings() {
   const defaults = {
     startDate: PROGRAM_CONFIG.startDate,
     weekdays: [...PROGRAM_CONFIG.weekdays].sort((left, right) => left - right),
+    version: PROGRAM_CONFIG.settingsVersion,
   };
   const urlStartDate = getStartDateFromUrl();
 
@@ -679,6 +681,7 @@ function isValidSettings(value) {
   return (
     value &&
     typeof value.startDate === "string" &&
+    value.version === PROGRAM_CONFIG.settingsVersion &&
     Array.isArray(value.weekdays) &&
     value.weekdays.length > 0 &&
     value.weekdays.every((day) => Number.isInteger(day) && day >= 1 && day <= 7)
