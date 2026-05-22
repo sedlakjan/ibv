@@ -8,6 +8,7 @@ const STORAGE_KEYS = {
 const DEFAULT_SETTINGS = {
   startDate: "2026-05-18",
   weekdays: [2, 3, 4, 5],
+  version: "2026-05-18-default-v1",
 };
 
 const PASSWORD_HASH = "2e488a386963212f07524c05652870774dff1a1358b987a83430d5e5b76abecf";
@@ -58,6 +59,7 @@ refs.settingsForm.addEventListener("submit", (event) => {
   localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
     startDate,
     weekdays: [...DEFAULT_SETTINGS.weekdays],
+    version: DEFAULT_SETTINGS.version,
   }));
 
   localStorage.removeItem(STORAGE_KEYS.progress);
@@ -113,6 +115,7 @@ function isValidSettings(value) {
   return (
     value &&
     typeof value.startDate === "string" &&
+    value.version === DEFAULT_SETTINGS.version &&
     Array.isArray(value.weekdays) &&
     value.weekdays.length > 0
   );
