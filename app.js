@@ -8,7 +8,7 @@ const STORAGE_KEYS = {
 
 const PROGRAM_CONFIG = {
   timeZone: "Europe/Bratislava",
-  startDate: "2026-05-18",
+  startDate: "2026-05-11",
   weekdays: [2, 3, 4, 5],
   settingsVersion: "2026-05-18-default-v1",
 };
