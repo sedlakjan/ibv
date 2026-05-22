@@ -10,7 +10,7 @@ const PROGRAM_CONFIG = {
   timeZone: "Europe/Bratislava",
   startDate: "2026-05-11",
   weekdays: [2, 3, 4, 5],
-  settingsVersion: "2026-05-18-default-v1",
+  settingsVersion: "2026-05-11-default-v1",
 };
 
 applyStoredContent();
