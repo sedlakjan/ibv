@@ -212,7 +212,7 @@ function renderPreview(startDate) {
   refs.schedulePreview.textContent = [
     `Intro: ${formatDate(monday)}`,
     `Prvá výzva: ${formatDate(firstChallenge)}`,
-    `Prvý piatkový overview: ${formatDate(friday)}`,
+    `Prvé piatkové zhrnutie: ${formatDate(friday)}`,
     `Koniec 8. týždňa: ${formatDate(end)}.`,
     mondayNote,
   ].filter(Boolean).join(" ");

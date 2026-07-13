@@ -4,6 +4,7 @@ const STORAGE_KEYS = {
   responses: "financial-goals-responses-v1",
   ui: "financial-goals-ui-v2",
   content: "financial-goals-content-v1",
+  cookieNotice: "financial-goals-cookie-notice-v1",
 };
 
 const PROGRAM_CONFIG = {
@@ -46,6 +47,8 @@ const refs = {
   archiveSheet: document.querySelector("#archiveSheet"),
   scheduleSheet: document.querySelector("#scheduleSheet"),
   toast: document.querySelector("#toast"),
+  cookieNotice: document.querySelector("#cookieNotice"),
+  cookieNoticeClose: document.querySelector("#cookieNoticeClose"),
   homeNav: document.querySelector("[data-nav-home]"),
   navItems: Array.from(document.querySelectorAll(".nav-item")),
   openSheetButtons: Array.from(document.querySelectorAll("[data-open-sheet]")),
@@ -56,6 +59,7 @@ const refs = {
 
 renderApp();
 bindEvents();
+renderCookieNotice();
 
 function bindEvents() {
   refs.completeTodayButton.addEventListener("click", () => {
@@ -106,6 +110,8 @@ function bindEvents() {
     button.addEventListener("click", handleDownloadReminders);
   });
 
+  refs.cookieNoticeClose.addEventListener("click", dismissCookieNotice);
+
   refs.responseArea.addEventListener("change", handleResponseChange);
   refs.archiveList.addEventListener("change", handleResponseChange);
 
@@ -114,6 +120,19 @@ function bindEvents() {
       closeSheet();
     }
   });
+}
+
+function renderCookieNotice() {
+  const dismissed = safelyReadJson(STORAGE_KEYS.cookieNotice)?.dismissed === true;
+  refs.cookieNotice.hidden = dismissed;
+}
+
+function dismissCookieNotice() {
+  persistState(STORAGE_KEYS.cookieNotice, {
+    dismissed: true,
+    dismissedAt: new Date().toISOString(),
+  });
+  refs.cookieNotice.hidden = true;
 }
 
 function renderApp() {
@@ -151,7 +170,7 @@ function renderTodayCard(todayEntry, currentWeek, nextEntry, weekProgress, intro
 
     if (introState.isAcknowledged) {
       refs.todayQuestion.textContent = "Toto je tvoj „2 min reset“.";
-      refs.todaySupport.textContent = "Každý týždeň tu nájdeš krátke zastavenie, ktoré ti pomôže pozrieť sa na svoje financie trochu inak.";
+      refs.todaySupport.textContent = "Každý týždeň tu nájdeš krátky krok, ktorý ti pomôže pomenovať jedno finančné rozhodnutie.";
       refs.todaySupport.hidden = false;
       refs.introNote.textContent = "Stačia 2 minúty.\nLen pre seba.";
       refs.introNote.hidden = false;
@@ -164,7 +183,7 @@ function renderTodayCard(todayEntry, currentWeek, nextEntry, weekProgress, intro
     }
 
     refs.todayQuestion.textContent = "Toto je tvoj „2 min reset“.";
-    refs.todaySupport.textContent = "Každý týždeň tu nájdeš krátke zastavenie, ktoré ti pomôže pozrieť sa na svoje financie trochu inak.";
+    refs.todaySupport.textContent = "Každý týždeň tu nájdeš krátky krok, ktorý ti pomôže pomenovať jedno finančné rozhodnutie.";
     refs.todaySupport.hidden = false;
     refs.introNote.textContent = "Stačia 2 minúty.\nLen pre seba.";
     refs.introNote.hidden = false;
@@ -203,8 +222,8 @@ function renderTodayCard(todayEntry, currentWeek, nextEntry, weekProgress, intro
   } else {
     refs.todayLabel.textContent = "Dnes bez nového kroku";
     refs.todayDateLabel.textContent = formatDateLong(todayKey);
-    refs.todayQuestion.textContent = "Na dnes nemáš naplánované nové zamyslenie.";
-    refs.todaySupport.textContent = "Archív dole stále funguje a nesplnený minulý deň vieš doplniť aj spätne.";
+    refs.todayQuestion.textContent = "Na dnes nemáš naplánovaný nový krok.";
+    refs.todaySupport.textContent = "Archív je stále dostupný. Nesplnený minulý deň vieš doplniť aj spätne.";
     refs.responseArea.innerHTML = "";
     refs.completeTodayButton.textContent = "Žiadny krok dnes";
     refs.completeTodayButton.disabled = true;
