@@ -11,6 +11,10 @@
       href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="../app.css">
     <link rel="stylesheet" href="login.css">
   </head>
@@ -30,7 +34,7 @@
             <input id="passwordInput" type="password" autocomplete="current-password" required>
           </label>
           <button class="complete-button" type="submit">Otvoriť nastavenia</button>
-          <p class="admin-error" id="loginError" hidden>Nesprávne heslo.</p>
+          <p class="admin-error" id="loginError" hidden>Zadaj heslo.</p>
         </form>
       </section>
 
@@ -58,13 +62,45 @@
             Toto je statická verzia bez databázy. Nastavenie sa uloží do prehliadača na tejto doméne.
           </p>
           <p class="admin-error" id="settingsError" hidden>Vyber pondelok.</p>
-          <p class="admin-success" id="settingsSuccess" hidden>Uložené. Hlavná appka použije nový dátum.</p>
+          <p class="admin-success" id="settingsSuccess" hidden>Uložené. Nový dátum sa prejaví všetkým používateľom po obnovení stránky.</p>
         </form>
+
+        <div class="content-admin">
+          <div class="content-admin-head">
+            <div>
+              <p class="kicker">Texty programu</p>
+              <h2>Úprava otázok a sumárov</h2>
+            </div>
+            <button class="secondary-button secondary-button--quiet" id="resetContentButton" type="button" aria-expanded="false" aria-controls="resetConfirm">
+              Pôvodné texty
+            </button>
+          </div>
+          <div class="reset-confirm" id="resetConfirm" hidden>
+            <p>Tento krok vráti texty aplikácie na pôvodné znenie. Potvrď prosím voľbu.</p>
+            <div class="reset-confirm-actions">
+              <button class="secondary-button secondary-button--quiet" id="cancelResetContentButton" type="button">Zrušiť</button>
+              <button class="secondary-button reset-confirm-button" id="confirmResetContentButton" type="button">Potvrdiť obnovu</button>
+            </div>
+          </div>
+          <p class="admin-copy">
+            Ceruzkou otvoríš konkrétny text na úpravu. Štruktúra otázok ostáva zamknutá, mení sa iba znenie.
+          </p>
+          <div class="content-toolbar">
+            <button class="secondary-button" id="expandContentButton" type="button">Rozbaliť všetko</button>
+            <button class="secondary-button secondary-button--quiet" id="collapseContentButton" type="button">Zbaliť všetko</button>
+          </div>
+          <div class="content-editor" id="contentEditor"></div>
+          <p class="admin-error" id="contentError" hidden>Texty sa nepodarilo uložiť.</p>
+          <p class="admin-success" id="contentSuccess" hidden>Texty sú uložené. Používatelia ich uvidia po obnovení stránky.</p>
+          <button class="complete-button" id="saveContentButton" type="button">Uložiť texty</button>
+        </div>
 
         <a class="admin-link" id="backToAppLink" href="../index.html">Späť do appky</a>
       </section>
     </main>
 
-    <script src="login.js"></script>
+    <script src="../api/program-config.php"></script>
+    <script src="../content-v2.js?v=20260617-2"></script>
+    <script src="login.js?v=20260617-2"></script>
   </body>
 </html>

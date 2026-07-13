@@ -1,20 +1,22 @@
-# Finančné ciele - statický prototyp
+# Finančný wellbeing
 
-Jednostránkový prototypek pre denný finančný wellbeing bez backendu.
+Jednostránková mini appka pre 8-týždňový finančný wellbeing program.
 
 ## Súbory
 
 - `index.html` - hlavná štruktúra appky
-- `app.css` - aktuálny mobile-first vizuál
-- `content.js` - 8 týždňov a 8 tém so zamysleniami
-- `app.js` - aktuálna logika, archív, progres a `localStorage`
-
-Staršie `styles.css` a `script.js` sú v priečinku ešte ponechané, ale aktuálna verzia ich už nenačítava.
+- `app.css` - mobile-first vizuál
+- `content-v2.js` - texty, otázky, interakcie a týždenné prehľady
+- `app.js` - logika dátumov, archívu, progresu a lokálnych odpovedí
+- `login/` - jednoduché nastavenie začiatku cyklu
+- `api/` - PHP endpoint a JSON config pre globálny dátum cyklu
 
 ## Ako to spustiť
 
-Stačí otvoriť `index.html` v prehliadači alebo nahodiť celý priečinok na GitHub Pages.
+Pre globálne nastavovanie dátumu cez `/login/` treba PHP server, napríklad XAMPP.
+
+Bez PHP appka stále funguje ako statická appka, ale dátum sa globálne meniť nedá.
 
 ## Poznámka
 
-Stav splnenia aj nastavenia rozvrhu sa ukladajú lokálne do prehliadača, takže pri inom zariadení alebo inom browseri sa začína odznova.
+Progres používateľa a jeho odpovede v checkboxoch/škálach ostávajú lokálne v prehliadači. Globálny je iba dátum začiatku cyklu uložený v `api/program-config.json`.

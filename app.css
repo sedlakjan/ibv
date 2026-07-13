@@ -258,13 +258,54 @@ button {
   font-size: 0.88rem;
   line-height: 1.35;
   text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .choice-option input {
-  width: 1.05rem;
-  height: 1.05rem;
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
   margin: 0;
-  accent-color: var(--secondary);
+  border: 2px solid rgba(71, 94, 138, 0.34);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice-option input::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: inherit;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 0.16s ease;
+}
+
+.choice-option input:checked {
+  border-color: var(--secondary);
+  background: rgba(0, 106, 104, 0.08);
+}
+
+.choice-option input:checked::before {
+  transform: scale(1);
+}
+
+.choice-option input:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(0, 106, 104, 0.18);
+}
+
+.choice-option:has(input:checked) {
+  border-color: rgba(0, 106, 104, 0.4);
+  background: rgba(0, 106, 104, 0.09);
+  color: var(--primary);
 }
 
 .scale-widget {
@@ -838,7 +879,7 @@ button {
   }
 
   .main-shell {
-    padding: 5rem 1.1rem 7rem;
+    padding: 7.1rem 1.1rem 7rem;
   }
 
   .brand-group {

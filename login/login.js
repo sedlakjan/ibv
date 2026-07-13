@@ -1,18 +1,14 @@
-const STORAGE_KEYS = {
-  settings: "financial-goals-settings-v1",
-  progress: "financial-goals-progress-v1",
-  responses: "financial-goals-responses-v1",
-  ui: "financial-goals-ui-v2",
-};
-
 const DEFAULT_SETTINGS = {
-  startDate: "2026-05-18",
+  startDate: "2026-05-11",
   weekdays: [2, 3, 4, 5],
-  version: "2026-05-18-default-v1",
+  version: "2026-05-11-default-v1",
 };
 
-const PASSWORD_HASH = "2e488a386963212f07524c05652870774dff1a1358b987a83430d5e5b76abecf";
-const FALLBACK_PASSWORD = "IBV-reset-2026!";
+const state = {
+  password: "",
+  contentThemes: cloneContent(window.SERVER_PROGRAM_CONFIG?.content || window.FINANCIAL_THEMES || []),
+  defaultThemes: cloneContent(window.FINANCIAL_THEMES || []),
+};
 
 const refs = {
   loginPanel: document.querySelector("#loginPanel"),
@@ -25,16 +21,26 @@ const refs = {
   schedulePreview: document.querySelector("#schedulePreview"),
   settingsError: document.querySelector("#settingsError"),
   settingsSuccess: document.querySelector("#settingsSuccess"),
+  contentEditor: document.querySelector("#contentEditor"),
+  contentError: document.querySelector("#contentError"),
+  contentSuccess: document.querySelector("#contentSuccess"),
+  saveContentButton: document.querySelector("#saveContentButton"),
+  resetContentButton: document.querySelector("#resetContentButton"),
+  resetConfirm: document.querySelector("#resetConfirm"),
+  cancelResetContentButton: document.querySelector("#cancelResetContentButton"),
+  confirmResetContentButton: document.querySelector("#confirmResetContentButton"),
+  expandContentButton: document.querySelector("#expandContentButton"),
+  collapseContentButton: document.querySelector("#collapseContentButton"),
   backToAppLink: document.querySelector("#backToAppLink"),
 };
 
-refs.loginForm.addEventListener("submit", async (event) => {
+refs.loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   refs.loginError.hidden = true;
 
-  const hash = await digestText(refs.passwordInput.value);
+  state.password = refs.passwordInput.value;
 
-  if (hash !== PASSWORD_HASH) {
+  if (!state.password) {
     refs.loginError.hidden = false;
     return;
   }
@@ -42,9 +48,10 @@ refs.loginForm.addEventListener("submit", async (event) => {
   refs.loginPanel.hidden = true;
   refs.settingsPanel.hidden = false;
   loadCurrentSettings();
+  renderContentEditor();
 });
 
-refs.settingsForm.addEventListener("submit", (event) => {
+refs.settingsForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   refs.settingsError.hidden = true;
   refs.settingsSuccess.hidden = true;
@@ -52,22 +59,105 @@ refs.settingsForm.addEventListener("submit", (event) => {
   const startDate = refs.startDateInput.value;
 
   if (!isMonday(startDate)) {
-    refs.settingsError.hidden = false;
+    showError("Vyber pondelok.");
     return;
   }
 
-  localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
-    startDate,
-    weekdays: [...DEFAULT_SETTINGS.weekdays],
-    version: DEFAULT_SETTINGS.version,
-  }));
+  try {
+    const response = await fetch("../api/program-config.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        password: state.password,
+        startDate,
+      }),
+    });
+    const result = await response.json();
 
-  localStorage.removeItem(STORAGE_KEYS.progress);
-  localStorage.removeItem(STORAGE_KEYS.responses);
-  localStorage.removeItem(STORAGE_KEYS.ui);
-  updateBackToAppLink(startDate);
-  refs.settingsSuccess.hidden = false;
-  renderPreview(startDate);
+    if (!response.ok || !result.ok) {
+      showError(result.error || "Dátum sa nepodarilo uložiť.");
+      return;
+    }
+
+    window.SERVER_PROGRAM_CONFIG = result.config;
+    state.contentThemes = cloneContent(result.config.content || state.contentThemes);
+    refs.settingsSuccess.hidden = false;
+    updateBackToAppLink(result.config.startDate);
+    renderPreview(result.config.startDate);
+  } catch (error) {
+    showError("Server neodpovedá. Skontroluj, či stránka beží cez PHP server.");
+  }
+});
+
+refs.contentEditor.addEventListener("click", (event) => {
+  const editButton = event.target.closest("[data-edit-field]");
+
+  if (!editButton) {
+    return;
+  }
+
+  const row = editButton.closest(".text-row");
+  const input = row?.querySelector("[data-content-path]");
+
+  if (!row || !input) {
+    return;
+  }
+
+  row.classList.add("is-editing");
+  input.disabled = false;
+  input.focus();
+
+  if (typeof input.setSelectionRange === "function") {
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+});
+
+refs.contentEditor.addEventListener("input", (event) => {
+  const field = event.target.closest("[data-content-path]");
+
+  if (!field) {
+    return;
+  }
+
+  setContentValue(field.dataset.contentPath, field.value);
+  refs.contentError.hidden = true;
+  refs.contentSuccess.hidden = true;
+});
+
+refs.saveContentButton.addEventListener("click", saveContent);
+
+refs.resetContentButton.addEventListener("click", () => {
+  refs.resetConfirm.hidden = false;
+  refs.resetContentButton.setAttribute("aria-expanded", "true");
+  refs.resetConfirm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+refs.cancelResetContentButton.addEventListener("click", () => {
+  refs.resetConfirm.hidden = true;
+  refs.resetContentButton.setAttribute("aria-expanded", "false");
+});
+
+refs.confirmResetContentButton.addEventListener("click", () => {
+  state.contentThemes = cloneContent(state.defaultThemes);
+  refs.contentError.hidden = true;
+  refs.contentSuccess.hidden = true;
+  refs.resetConfirm.hidden = true;
+  refs.resetContentButton.setAttribute("aria-expanded", "false");
+  renderContentEditor();
+});
+
+refs.expandContentButton.addEventListener("click", () => {
+  refs.contentEditor.querySelectorAll("details").forEach((details) => {
+    details.open = true;
+  });
+});
+
+refs.collapseContentButton.addEventListener("click", () => {
+  refs.contentEditor.querySelectorAll("details").forEach((details) => {
+    details.open = false;
+  });
 });
 
 refs.startDateInput.addEventListener("input", () => {
@@ -78,16 +168,33 @@ refs.startDateInput.addEventListener("input", () => {
 });
 
 function loadCurrentSettings() {
-  const stored = safelyReadJson(STORAGE_KEYS.settings);
-  const settings = isValidSettings(stored) ? stored : DEFAULT_SETTINGS;
+  const settings = getServerSettings() || DEFAULT_SETTINGS;
+  state.contentThemes = cloneContent(window.SERVER_PROGRAM_CONFIG?.content || state.defaultThemes);
   refs.startDateInput.value = settings.startDate;
   updateBackToAppLink(settings.startDate);
   renderPreview(settings.startDate);
 }
 
+function getServerSettings() {
+  const config = window.SERVER_PROGRAM_CONFIG;
+
+  if (!config || typeof config !== "object" || !isMonday(config.startDate)) {
+    return null;
+  }
+
+  return {
+    startDate: config.startDate,
+    weekdays: [...DEFAULT_SETTINGS.weekdays],
+    version: config.settingsVersion || DEFAULT_SETTINGS.version,
+  };
+}
+
 function updateBackToAppLink(startDate) {
-  const encodedStartDate = encodeURIComponent(startDate || DEFAULT_SETTINGS.startDate);
-  refs.backToAppLink.href = `../index.html?startDate=${encodedStartDate}`;
+  refs.backToAppLink.href = "../index.html";
+
+  if (isMonday(startDate)) {
+    refs.backToAppLink.href = `../index.html?startDate=${encodeURIComponent(startDate)}`;
+  }
 }
 
 function renderPreview(startDate) {
@@ -111,22 +218,270 @@ function renderPreview(startDate) {
   ].filter(Boolean).join(" ");
 }
 
-function isValidSettings(value) {
+function renderContentEditor() {
+  const themes = Array.isArray(state.contentThemes) ? state.contentThemes : [];
+
+  if (themes.length === 0) {
+    refs.contentEditor.innerHTML = '<p class="admin-note">Texty sa nepodarilo načítať.</p>';
+    return;
+  }
+
+  refs.contentEditor.innerHTML = themes
+    .map((theme, weekIndex) => renderWeekEditor(theme, weekIndex))
+    .join("");
+}
+
+function renderWeekEditor(theme, weekIndex) {
+  const weekNumber = weekIndex + 1;
+  const reflections = Array.isArray(theme.reflections) ? theme.reflections : [];
+  const rows = [
+    renderTextRow({
+      label: "Názov týždňa",
+      path: `${weekIndex}.name`,
+      value: theme.name,
+      multiline: false,
+    }),
+    renderTextRow({
+      label: "Krátky popis",
+      path: `${weekIndex}.tagline`,
+      value: theme.tagline,
+      multiline: true,
+    }),
+    ...reflections.map((reflection, reflectionIndex) => renderReflectionEditor(reflection, weekIndex, reflectionIndex)),
+  ].join("");
+
+  return `
+    <details class="content-week" ${weekIndex === 0 ? "open" : ""}>
+      <summary>
+        <span>Týždeň ${weekNumber}</span>
+        <strong>${escapeHtml(theme.name || "Bez názvu")}</strong>
+      </summary>
+      <div class="content-week-body">
+        ${rows}
+      </div>
+    </details>
+  `;
+}
+
+function renderReflectionEditor(reflection, weekIndex, reflectionIndex) {
+  const basePath = `${weekIndex}.reflections.${reflectionIndex}`;
+  const interaction = reflection.interaction && typeof reflection.interaction === "object" ? reflection.interaction : null;
+  const optionRows = interaction?.options
+    ? interaction.options.map((option, optionIndex) => renderTextRow({
+      label: `Odpoveď ${optionIndex + 1}`,
+      path: `${basePath}.interaction.options.${optionIndex}`,
+      value: option,
+      multiline: false,
+    })).join("")
+    : "";
+  const followUpRows = interaction?.followUp
+    ? [
+      renderTextRow({
+        label: "Doplňujúca otázka",
+        path: `${basePath}.interaction.followUp.prompt`,
+        value: interaction.followUp.prompt,
+        multiline: true,
+      }),
+      ...(interaction.followUp.options || []).map((option, optionIndex) => renderTextRow({
+        label: `Doplňujúca odpoveď ${optionIndex + 1}`,
+        path: `${basePath}.interaction.followUp.options.${optionIndex}`,
+        value: option,
+        multiline: false,
+      })),
+    ].join("")
+    : "";
+
+  return `
+    <section class="content-day">
+      <div class="content-day-head">
+        <span>${escapeHtml(getDayName(reflection.day))}</span>
+        <strong>${escapeHtml(reflection.label || "Text")}</strong>
+      </div>
+      ${renderTextRow({
+        label: "Typ dňa",
+        path: `${basePath}.label`,
+        value: reflection.label,
+        multiline: false,
+      })}
+      ${renderTextRow({
+        label: "Hlavná otázka / nadpis",
+        path: `${basePath}.question`,
+        value: reflection.question,
+        multiline: true,
+      })}
+      ${renderTextRow({
+        label: "Text pod otázkou",
+        path: `${basePath}.support`,
+        value: reflection.support,
+        multiline: true,
+      })}
+      ${interaction?.prompt ? renderTextRow({
+        label: "Prompt odpovedí",
+        path: `${basePath}.interaction.prompt`,
+        value: interaction.prompt,
+        multiline: true,
+      }) : ""}
+      ${optionRows}
+      ${followUpRows}
+      ${reflection.reveal ? renderTextRow({
+        label: "Sumár / odhalenie",
+        path: `${basePath}.reveal`,
+        value: reflection.reveal,
+        multiline: true,
+      }) : ""}
+    </section>
+  `;
+}
+
+function renderTextRow({ label, path, value, multiline }) {
+  const field = multiline
+    ? `<textarea data-content-path="${escapeHtml(path)}" rows="${getTextareaRows(value)}" disabled>${escapeHtml(value || "")}</textarea>`
+    : `<input data-content-path="${escapeHtml(path)}" type="text" value="${escapeHtml(value || "")}" disabled>`;
+
+  return `
+    <label class="text-row">
+      <span>${escapeHtml(label)}</span>
+      <div class="text-row-control">
+        ${field}
+        <button class="icon-button" type="button" data-edit-field aria-label="Upraviť ${escapeHtml(label)}">
+          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+        </button>
+      </div>
+    </label>
+  `;
+}
+
+async function saveContent() {
+  refs.contentError.hidden = true;
+  refs.contentSuccess.hidden = true;
+
+  if (!isValidContent(state.contentThemes)) {
+    showContentError("Niektoré povinné texty sú prázdne.");
+    return;
+  }
+
+  try {
+    const response = await fetch("../api/program-config.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        password: state.password,
+        startDate: refs.startDateInput.value,
+        content: state.contentThemes,
+      }),
+    });
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      showContentError(result.error || "Texty sa nepodarilo uložiť.");
+      return;
+    }
+
+    window.SERVER_PROGRAM_CONFIG = result.config;
+    state.contentThemes = cloneContent(result.config.content || state.contentThemes);
+    refs.contentSuccess.hidden = false;
+    refs.contentEditor.querySelectorAll("[data-content-path]").forEach((field) => {
+      field.disabled = true;
+      field.closest(".text-row")?.classList.remove("is-editing");
+    });
+  } catch (error) {
+    showContentError("Server neodpovedá. Skontroluj, či stránka beží cez PHP server.");
+  }
+}
+
+function setContentValue(path, value) {
+  const parts = path.split(".");
+  let target = state.contentThemes;
+
+  for (let index = 0; index < parts.length - 1; index += 1) {
+    const part = normalizePathPart(parts[index]);
+    target = target?.[part];
+  }
+
+  if (!target) {
+    return;
+  }
+
+  target[normalizePathPart(parts[parts.length - 1])] = value;
+}
+
+function normalizePathPart(part) {
+  return /^\d+$/.test(part) ? Number(part) : part;
+}
+
+function isValidContent(value) {
   return (
-    value &&
-    typeof value.startDate === "string" &&
-    value.version === DEFAULT_SETTINGS.version &&
-    Array.isArray(value.weekdays) &&
-    value.weekdays.length > 0
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((week) =>
+      week &&
+      typeof week.name === "string" &&
+      week.name.trim() !== "" &&
+      Array.isArray(week.reflections) &&
+      week.reflections.length > 0 &&
+      week.reflections.every((reflection) =>
+        reflection &&
+        typeof reflection.question === "string" &&
+        reflection.question.trim() !== "" &&
+        typeof reflection.support === "string"
+      )
+    )
   );
 }
 
+function showContentError(message) {
+  refs.contentError.textContent = message;
+  refs.contentError.hidden = false;
+}
+
+function cloneContent(value) {
+  try {
+    return JSON.parse(JSON.stringify(value || []));
+  } catch (error) {
+    return [];
+  }
+}
+
+function getDayName(day) {
+  return {
+    1: "Pondelok",
+    2: "Utorok",
+    3: "Streda",
+    4: "Štvrtok",
+    5: "Piatok",
+    6: "Sobota",
+    7: "Nedeľa",
+  }[day] || "Deň";
+}
+
+function getTextareaRows(value) {
+  const lines = String(value || "").split("\n").length;
+  return Math.min(8, Math.max(2, lines + 1));
+}
+
+function showError(message) {
+  refs.settingsError.textContent = message;
+  refs.settingsError.hidden = false;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function isMonday(dateKey) {
-  if (!dateKey) {
+  if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
     return false;
   }
 
-  return parseDateKey(dateKey).getDay() === 1;
+  const date = parseDateKey(dateKey);
+  return !Number.isNaN(date.getTime()) && date.getDay() === 1;
 }
 
 function parseDateKey(dateKey) {
@@ -147,25 +502,4 @@ function formatDate(date) {
     month: "long",
     year: "numeric",
   });
-}
-
-function safelyReadJson(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch (error) {
-    return null;
-  }
-}
-
-async function digestText(value) {
-  if (!crypto?.subtle) {
-    return value === FALLBACK_PASSWORD ? PASSWORD_HASH : "";
-  }
-
-  const bytes = new TextEncoder().encode(value);
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(hash))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
 }

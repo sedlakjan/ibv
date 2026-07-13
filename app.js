@@ -13,7 +13,7 @@ const PROGRAM_CONFIG = {
   settingsVersion: "2026-05-11-default-v1",
 };
 
-applyStoredContent();
+applyConfiguredContent();
 
 const state = {
   settings: loadSettings(),
@@ -598,17 +598,26 @@ function getIntroState(entries, todayKey) {
 }
 
 function loadSettings() {
+  const serverConfig = getServerProgramConfig();
   const defaults = {
     startDate: PROGRAM_CONFIG.startDate,
     weekdays: [...PROGRAM_CONFIG.weekdays].sort((left, right) => left - right),
     version: PROGRAM_CONFIG.settingsVersion,
   };
+  const serverSettings = serverConfig
+    ? {
+      ...defaults,
+      startDate: serverConfig.startDate,
+      version: serverConfig.settingsVersion,
+    }
+    : defaults;
   const urlStartDate = getStartDateFromUrl();
 
   if (urlStartDate) {
     const urlSettings = {
-      ...defaults,
+      ...serverSettings,
       startDate: urlStartDate,
+      version: `${urlStartDate}-url-dev`,
     };
 
     persistState(STORAGE_KEYS.settings, urlSettings);
@@ -619,8 +628,7 @@ function loadSettings() {
     return urlSettings;
   }
 
-  const stored = safelyReadJson(STORAGE_KEYS.settings);
-  return isValidSettings(stored) ? stored : defaults;
+  return serverSettings;
 }
 
 function loadProgress() {
@@ -686,6 +694,23 @@ function isValidSettings(value) {
     value.weekdays.length > 0 &&
     value.weekdays.every((day) => Number.isInteger(day) && day >= 1 && day <= 7)
   );
+}
+
+function getServerProgramConfig() {
+  const config = window.SERVER_PROGRAM_CONFIG;
+
+  if (!config || typeof config !== "object") {
+    return null;
+  }
+
+  if (!isMondayDateKey(config.startDate) || typeof config.settingsVersion !== "string" || config.settingsVersion === "") {
+    return null;
+  }
+
+  return {
+    startDate: config.startDate,
+    settingsVersion: config.settingsVersion,
+  };
 }
 
 function getStartDateFromUrl() {
@@ -792,7 +817,14 @@ function getProgramThemes() {
   return Array.isArray(window.FINANCIAL_THEMES) ? window.FINANCIAL_THEMES : [];
 }
 
-function applyStoredContent() {
+function applyConfiguredContent() {
+  const serverContent = window.SERVER_PROGRAM_CONFIG?.content;
+
+  if (isValidContent(serverContent)) {
+    window.FINANCIAL_THEMES = serverContent;
+    return;
+  }
+
   const storedContent = safelyReadJson(STORAGE_KEYS.content);
 
   if (isValidContent(storedContent)) {
